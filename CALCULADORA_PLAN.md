@@ -316,18 +316,24 @@ function generatePriceScenarios(
 
 ## Fases de Implementación
 
-### Fase 1: Calculadora Básica ✨
-- [ ] Crear componente `Calculator.tsx`
-- [ ] Implementar modo básico (inputs manuales)
-- [ ] Panel de costes de producción
-- [ ] Precio sugerido
-- [ ] Punto de equilibrio
-- [ ] Estilos básicos
+### Fase 1: Calculadora Básica ✨ ✅
+- [x] Crear componente `Calculator.tsx`
+- [x] Implementar modo básico (inputs manuales)
+- [x] Panel de costes de producción
+- [x] Precio sugerido
+- [x] Punto de equilibrio
+- [x] Estilos básicos
+- [x] Margen personalizable
+- [x] Auto-cálculo desde inventario
 
-### Fase 2: Integración con Inventario 🔗
-- [ ] Modo detallado con selector de filamentos
-- [ ] Validación de stock
-- [ ] Cálculo de envío sugerido
+### Fase 2: Integración con Inventario 🔗 ✅
+- [x] Modo detallado con selector de filamentos
+- [x] Validación de stock
+- [x] Cálculo de envío sugerido
+- [x] Toggle entre modo básico y detallado
+- [x] Input de peso final del objeto
+- [x] Mensaje de stock suficiente/insuficiente
+- [x] Panel de envío sugerido con método y coste
 
 ### Fase 3: Simulación de Venta 💰
 - [ ] Sección colapsable de venta

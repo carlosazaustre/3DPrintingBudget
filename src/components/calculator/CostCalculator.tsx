@@ -1,17 +1,21 @@
 import { useState, useEffect } from 'react';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useFilaments } from '../../hooks/useFilaments';
-import type { Settings } from '../../types';
+import type { Settings, Filament } from '../../types';
 import { STORAGE_KEYS, DEFAULT_SETTINGS } from '../../utils/constants';
 import {
   calculateFilamentCost,
   calculateElectricityCost,
   calculateTotalPrintCost,
   calculateSuggestedPrice,
-  calculateBreakEven
+  calculateBreakEven,
+  calculateShippingCost,
+  hasEnoughFilament
 } from '../../utils/calculations';
-import { formatCurrency } from '../../utils/formatters';
+import { formatCurrency, formatWeight } from '../../utils/formatters';
 import './CostCalculator.css';
+
+type CalculatorMode = 'basic' | 'detailed';
 
 export default function CostCalculator() {
   const [settings] = useLocalStorage<Settings>(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
@@ -22,6 +26,9 @@ export default function CostCalculator() {
     ? filaments.reduce((sum, f) => sum + f.costPerGram, 0) / filaments.length
     : 0;
 
+  // Mode state
+  const [mode, setMode] = useState<CalculatorMode>('basic');
+
   // Input state - Modo Básico
   const [costPerGram, setCostPerGram] = useState<number>(0);
   const [weightUsed, setWeightUsed] = useState<number>(0);
@@ -29,16 +36,42 @@ export default function CostCalculator() {
   const [printTimeMinutes, setPrintTimeMinutes] = useState<number>(0);
   const [customMargin, setCustomMargin] = useState<number>(settings.defaultMargin);
 
+  // Input state - Modo Detallado
+  const [selectedFilamentId, setSelectedFilamentId] = useState<string>('');
+  const [finalWeight, setFinalWeight] = useState<number>(0);
+
   // Auto-actualizar coste por gramo cuando cambia el promedio del inventario
   useEffect(() => {
-    if (costPerGram === 0 && averageCostPerGram > 0) {
+    if (mode === 'basic' && costPerGram === 0 && averageCostPerGram > 0) {
       setCostPerGram(averageCostPerGram);
     }
-  }, [averageCostPerGram, costPerGram]);
+  }, [averageCostPerGram, costPerGram, mode]);
+
+  // Obtener filamento seleccionado
+  const selectedFilament = filaments.find(f => f.id === selectedFilamentId);
+
+  // Determinar el coste por gramo según el modo
+  const effectiveCostPerGram = mode === 'detailed' && selectedFilament
+    ? selectedFilament.costPerGram
+    : costPerGram;
+
+  // Validación de stock (solo en modo detallado)
+  const stockValidation = mode === 'detailed' && selectedFilament
+    ? {
+        hasEnough: hasEnoughFilament(selectedFilament.currentWeight, weightUsed),
+        available: selectedFilament.currentWeight,
+        needed: weightUsed
+      }
+    : null;
+
+  // Calcular envío sugerido (solo en modo detallado)
+  const suggestedShipping = mode === 'detailed' && finalWeight > 0
+    ? calculateShippingCost(finalWeight, settings.shippingRates)
+    : null;
 
   // Cálculos derivados
   const totalPrintMinutes = printTimeHours * 60 + printTimeMinutes;
-  const filamentCost = calculateFilamentCost(weightUsed, costPerGram);
+  const filamentCost = calculateFilamentCost(weightUsed, effectiveCostPerGram);
   const electricityCost = calculateElectricityCost(
     totalPrintMinutes,
     settings.printerPower,
@@ -55,12 +88,26 @@ export default function CostCalculator() {
     setPrintTimeHours(0);
     setPrintTimeMinutes(0);
     setCustomMargin(settings.defaultMargin);
+    setSelectedFilamentId('');
+    setFinalWeight(0);
   };
 
   // Usar coste promedio
   const handleUseAverageCost = () => {
     if (averageCostPerGram > 0) {
       setCostPerGram(averageCostPerGram);
+    }
+  };
+
+  // Cambiar modo
+  const handleModeChange = (newMode: CalculatorMode) => {
+    setMode(newMode);
+    // Limpiar campos específicos del otro modo
+    if (newMode === 'basic') {
+      setSelectedFilamentId('');
+      setFinalWeight(0);
+    } else {
+      setCostPerGram(0);
     }
   };
 
@@ -76,44 +123,118 @@ export default function CostCalculator() {
         </button>
       </div>
 
+      {/* Mode Selector */}
+      <div className="mode-selector">
+        <button
+          className={`mode-btn ${mode === 'basic' ? 'active' : ''}`}
+          onClick={() => handleModeChange('basic')}
+        >
+          📝 Modo Básico
+        </button>
+        <button
+          className={`mode-btn ${mode === 'detailed' ? 'active' : ''}`}
+          onClick={() => handleModeChange('detailed')}
+        >
+          🎨 Modo Detallado
+        </button>
+      </div>
+
       <div className="calculator-layout">
         {/* Panel de Inputs */}
         <div className="calculator-inputs">
           <h3>📋 Datos de la Impresión</h3>
 
-          <div className="input-group">
-            <label htmlFor="costPerGram" className="input-label">
-              Coste por Gramo (€/g)
-            </label>
-            <input
-              type="number"
-              id="costPerGram"
-              className="form-input"
-              value={costPerGram === 0 ? '' : costPerGram}
-              onChange={(e) => {
-                const value = e.target.value === '' ? 0 : parseFloat(e.target.value);
-                setCostPerGram(isNaN(value) ? 0 : value);
-              }}
-              step="0.001"
-              min="0"
-              placeholder="0.025"
-            />
-            {averageCostPerGram > 0 && (
-              <button
-                type="button"
-                className="suggestion-btn"
-                onClick={handleUseAverageCost}
-                style={{ marginTop: '0.5rem' }}
-              >
-                📊 Usar promedio de inventario: {formatCurrency(averageCostPerGram)}/g
-              </button>
-            )}
-            <span className="input-help">
-              {filaments.length > 0
-                ? `Promedio calculado de ${filaments.length} filamento(s) en stock`
-                : 'Ejemplo: PLA básico ~0.020€/g, Premium ~0.030€/g'}
-            </span>
-          </div>
+          {/* Modo Básico: Input manual de coste */}
+          {mode === 'basic' && (
+            <div className="input-group">
+              <label htmlFor="costPerGram" className="input-label">
+                Coste por Gramo (€/g)
+              </label>
+              <input
+                type="number"
+                id="costPerGram"
+                className="form-input"
+                value={costPerGram === 0 ? '' : costPerGram}
+                onChange={(e) => {
+                  const value = e.target.value === '' ? 0 : parseFloat(e.target.value);
+                  setCostPerGram(isNaN(value) ? 0 : value);
+                }}
+                step="0.001"
+                min="0"
+                placeholder="0.025"
+              />
+              {averageCostPerGram > 0 && (
+                <button
+                  type="button"
+                  className="suggestion-btn"
+                  onClick={handleUseAverageCost}
+                  style={{ marginTop: '0.5rem' }}
+                >
+                  📊 Usar promedio de inventario: {formatCurrency(averageCostPerGram)}/g
+                </button>
+              )}
+              <span className="input-help">
+                {filaments.length > 0
+                  ? `Promedio calculado de ${filaments.length} filamento(s) en stock`
+                  : 'Ejemplo: PLA básico ~0.020€/g, Premium ~0.030€/g'}
+              </span>
+            </div>
+          )}
+
+          {/* Modo Detallado: Selector de filamentos */}
+          {mode === 'detailed' && (
+            <div className="input-group">
+              <label htmlFor="filamentSelect" className="input-label">
+                Filamento del Inventario
+              </label>
+              {filaments.length === 0 ? (
+                <div className="warning-box" style={{ marginBottom: '0.5rem' }}>
+                  ⚠️ No hay filamentos en el inventario. Añade filamentos primero.
+                </div>
+              ) : (
+                <>
+                  <select
+                    id="filamentSelect"
+                    className="form-select"
+                    value={selectedFilamentId}
+                    onChange={(e) => setSelectedFilamentId(e.target.value)}
+                  >
+                    <option value="">-- Seleccionar filamento --</option>
+                    {filaments.map(f => (
+                      <option key={f.id} value={f.id}>
+                        {f.brand} - {f.color} ({formatCurrency(f.costPerGram)}/g) - Stock: {formatWeight(f.currentWeight)}
+                      </option>
+                    ))}
+                  </select>
+                  {selectedFilament && (
+                    <div className="filament-info" style={{ marginTop: '0.5rem' }}>
+                      <div style={{ fontSize: '0.85rem', color: '#4a5568' }}>
+                        Coste: {formatCurrency(selectedFilament.costPerGram)}/g |
+                        Stock disponible: {formatWeight(selectedFilament.currentWeight)}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+              <span className="input-help">
+                Selecciona un filamento de tu inventario
+              </span>
+            </div>
+          )}
+
+          {/* Validación de stock */}
+          {stockValidation && !stockValidation.hasEnough && (
+            <div className="warning-box" style={{ marginBottom: '1rem' }}>
+              <strong>⚠️ Stock Insuficiente:</strong> Necesitas {formatWeight(stockValidation.needed)}
+              pero solo tienes {formatWeight(stockValidation.available)} disponibles.
+            </div>
+          )}
+          {stockValidation && stockValidation.hasEnough && weightUsed > 0 && (
+            <div className="success-box" style={{ marginBottom: '1rem' }}>
+              <strong>✅ Stock Suficiente:</strong> Quedarán {formatWeight(stockValidation.available - stockValidation.needed)}
+              después de esta impresión.
+            </div>
+          )}
 
           <div className="input-group">
             <label htmlFor="weightUsed" className="input-label">
@@ -172,6 +293,31 @@ export default function CostCalculator() {
               Duración total de la impresión
             </span>
           </div>
+
+          {/* Peso Final (solo en modo detallado) */}
+          {mode === 'detailed' && (
+            <div className="input-group">
+              <label htmlFor="finalWeight" className="input-label">
+                Peso Final del Objeto (g)
+              </label>
+              <input
+                type="number"
+                id="finalWeight"
+                className="form-input"
+                value={finalWeight === 0 ? '' : finalWeight}
+                onChange={(e) => {
+                  const value = e.target.value === '' ? 0 : parseFloat(e.target.value);
+                  setFinalWeight(isNaN(value) ? 0 : value);
+                }}
+                step="any"
+                min="0"
+                placeholder="45"
+              />
+              <span className="input-help">
+                Peso final del objeto impreso (para calcular envío)
+              </span>
+            </div>
+          )}
 
           <div className="input-group">
             <label htmlFor="customMargin" className="input-label">
@@ -291,6 +437,48 @@ export default function CostCalculator() {
                   ⚠️ Cualquier precio inferior resultará en pérdidas
                 </div>
               </div>
+
+              {/* Envío Sugerido (solo en modo detallado) */}
+              {mode === 'detailed' && suggestedShipping && (
+                <div className="result-card shipping">
+                  <div className="result-header">
+                    <span className="result-icon">📦</span>
+                    <h4>Envío Sugerido</h4>
+                  </div>
+                  <div className="result-breakdown">
+                    <div className="breakdown-item">
+                      <span>Método:</span>
+                      <span className="breakdown-value">{suggestedShipping.method}</span>
+                    </div>
+                    <div className="breakdown-item">
+                      <span>Peso del objeto:</span>
+                      <span className="breakdown-value">{formatWeight(finalWeight)}</span>
+                    </div>
+                    <div className="breakdown-divider" />
+                    <div className="breakdown-item total">
+                      <span>COSTE ENVÍO:</span>
+                      <span className="breakdown-value">{formatCurrency(suggestedShipping.cost)}</span>
+                    </div>
+                  </div>
+                  <div className="result-info" style={{ marginTop: '0.75rem', fontSize: '0.85rem', color: '#718096' }}>
+                    ℹ️ Precio total con envío: {formatCurrency(suggestedPrice + suggestedShipping.cost)}
+                  </div>
+                </div>
+              )}
+
+              {/* Mensaje si no hay envío en modo detallado */}
+              {mode === 'detailed' && !suggestedShipping && finalWeight > 0 && (
+                <div className="result-card">
+                  <div className="result-header">
+                    <span className="result-icon">📦</span>
+                    <h4>Envío</h4>
+                  </div>
+                  <div className="warning-notice">
+                    ⚠️ No hay tarifas de envío configuradas para {formatWeight(finalWeight)}.
+                    Ve a <a href="/settings">Configuración</a> para añadir tarifas.
+                  </div>
+                </div>
+              )}
             </>
           ) : (
             <div className="empty-calculator">

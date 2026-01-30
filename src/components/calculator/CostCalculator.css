@@ -1,3 +1,38 @@
+/* Mode Selector */
+.mode-selector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.5rem;
+  background: #f7fafc;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #718096;
+  font-family: inherit;
+}
+
+.mode-btn:hover {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
 /* Calculator Layout */
 .calculator-layout {
   display: grid;
@@ -148,6 +183,10 @@
   border-left-color: #ed8936;
 }
 
+.result-card.shipping {
+  border-left-color: #4299e1;
+}
+
 .result-header {
   display: flex;
   align-items: center;
@@ -250,6 +289,40 @@
   font-size: 0.875rem;
   color: #744210;
   font-weight: 600;
+}
+
+/* Warning Box */
+.warning-box {
+  padding: 0.75rem;
+  background: #fff5e6;
+  border-left: 4px solid #ed8936;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #744210;
+}
+
+/* Success Box */
+.success-box {
+  padding: 0.75rem;
+  background: #f0fff4;
+  border-left: 4px solid #48bb78;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #22543d;
+}
+
+.warning-box strong,
+.success-box strong {
+  font-weight: 700;
+}
+
+.warning-box a {
+  color: #c05621;
+  text-decoration: underline;
+}
+
+.warning-box a:hover {
+  text-decoration: none;
 }
 
 /* Empty State */
