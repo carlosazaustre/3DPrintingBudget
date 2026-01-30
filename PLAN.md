@@ -229,31 +229,30 @@ src/
 
 ---
 
-### FASE 6: Configuración y Mejoras ⚡
+### FASE 6: Configuración y Mejoras ⚡ ✅
 **Objetivo**: Configuración personalizable y mejoras finales
 
-- [ ] Crear `Settings.tsx` - Panel de configuración
-- [ ] Configuración de:
+- [x] Crear `Settings.tsx` - Panel de configuración
+- [x] Configuración de:
   - Tarifa eléctrica (€/kWh)
   - Consumo de impresora (Watts)
   - Margen de beneficio por defecto
-  - Tarifas de envío personalizables
+  - Tarifas de envío personalizables (CRUD completo)
   - Moneda
-- [ ] Exportación de datos (CSV/JSON)
-- [ ] Importación de datos
-- [ ] Temas (modo oscuro/claro)
-- [ ] Mejoras de UX:
-  - Validación de formularios
-  - Mensajes de confirmación
-  - Loading states
-  - Error handling
-- [ ] Optimización de rendimiento
-- [ ] Responsive design
+- [x] Exportación de datos (JSON completo + CSV de ventas)
+- [x] Importación de datos con confirmación
+- [x] Resetear configuración a valores por defecto
+- [x] Mejoras de UX:
+  - ✅ Validación de formularios en todas las secciones
+  - ✅ Mensajes de confirmación para acciones destructivas
+  - ✅ Error handling
+- [x] Responsive design en todos los componentes
 
 **Entregables**:
-- Sistema de configuración completo
-- Import/Export de datos
-- UX mejorada y pulida
+- ✅ Sistema de configuración completo con gestión de tarifas
+- ✅ Import/Export de datos (JSON y CSV)
+- ✅ UX mejorada y pulida
+- ✅ Interfaz completamente responsive
 
 ---
 
