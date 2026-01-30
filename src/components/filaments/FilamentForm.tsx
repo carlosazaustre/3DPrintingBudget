@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { Filament, FilamentFormData } from '../../types';
 import {
   FILAMENT_TYPES,

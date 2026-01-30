@@ -1,0 +1,263 @@
+.sale-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-left: 4px solid transparent;
+}
+
+.sale-card.profitable {
+  border-left-color: #48bb78;
+}
+
+.sale-card.unprofitable {
+  border-left-color: #f56565;
+}
+
+.sale-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Header */
+.sale-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f7fafc;
+}
+
+.sale-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.customer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.375rem 0.875rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.customer-icon {
+  font-size: 1rem;
+}
+
+.customer-name {
+  line-height: 1;
+}
+
+.sale-print-name {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.sale-date {
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.sale-profit-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  padding: 0.875rem;
+  border: 3px solid;
+  border-radius: 12px;
+  background: white;
+  min-width: 140px;
+}
+
+.profit-label {
+  font-size: 0.75rem;
+  color: #718096;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.profit-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.profit-margin {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Details Grid */
+.sale-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.sale-detail-item {
+  background: #f7fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+/* Breakdown */
+.sale-breakdown {
+  background: #f7fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.breakdown-header {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.breakdown-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.breakdown-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.breakdown-segment.production {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.breakdown-segment.shipping {
+  background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+}
+
+.breakdown-segment.profit.positive {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+.breakdown-segment.profit.negative {
+  background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+}
+
+.segment-label {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.breakdown-legend {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.legend-color.production {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.legend-color.shipping {
+  background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+}
+
+.legend-color.profit.positive {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+.legend-color.profit.negative {
+  background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+}
+
+/* Notes */
+.sale-notes {
+  background: #fff5e6;
+  border-left: 4px solid #ed8936;
+  padding: 1rem;
+  border-radius: 6px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.notes-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.sale-notes p {
+  margin: 0;
+  color: #744210;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Actions */
+.sale-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sale-card {
+    padding: 1rem;
+  }
+
+  .sale-card-header {
+    flex-direction: column;
+  }
+
+  .sale-profit-badge {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .sale-details-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .sale-actions {
+    flex-direction: column;
+  }
+
+  .btn-sm {
+    width: 100%;
+  }
+
+  .breakdown-legend {
+    gap: 1rem;
+  }
+}
