@@ -1,0 +1,265 @@
+.print-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.print-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Header */
+.print-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f7fafc;
+}
+
+.print-name-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.print-filament-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.print-name-section h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.print-date {
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.print-total-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.cost-label {
+  font-size: 0.75rem;
+  color: #718096;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cost-value {
+  font-size: 1.5rem;
+  color: #667eea;
+  font-weight: 700;
+}
+
+/* Details Grid */
+.print-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.print-detail-card {
+  background: #f7fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.detail-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.detail-value {
+  font-size: 1rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.detail-subtitle {
+  font-size: 0.75rem;
+  color: #a0aec0;
+}
+
+.text-muted {
+  color: #a0aec0;
+  font-style: italic;
+}
+
+/* Notas */
+.print-notes {
+  background: #fff5e6;
+  border-left: 4px solid #ed8936;
+  padding: 1rem;
+  border-radius: 6px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.notes-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.print-notes p {
+  margin: 0;
+  color: #744210;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Desglose de costes */
+.cost-breakdown {
+  background: #f7fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cost-breakdown-header {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cost-breakdown-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.cost-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.cost-bar.filament-cost {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.cost-bar.electricity-cost {
+  background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+}
+
+.cost-bar-label {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cost-breakdown-legend {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.legend-color.filament {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.legend-color.electricity {
+  background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+}
+
+/* Acciones */
+.print-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .print-card {
+    padding: 1rem;
+  }
+
+  .print-card-header {
+    flex-direction: column;
+  }
+
+  .print-total-cost {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .print-details-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .print-actions {
+    flex-direction: column;
+  }
+
+  .btn-sm {
+    width: 100%;
+  }
+
+  .cost-breakdown-legend {
+    gap: 1rem;
+  }
+}
