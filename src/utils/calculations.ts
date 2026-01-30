@@ -1,4 +1,4 @@
-import type { Filament, Print, Sale, Settings, Statistics } from '../types';
+import type { Filament, Print, Sale, Statistics } from '../types';
 
 /**
  * Calcula el coste por gramo de un filamento
@@ -212,4 +212,17 @@ export function hasEnoughFilament(
   weightNeeded: number
 ): boolean {
   return currentWeight >= weightNeeded;
+}
+
+/**
+ * Calcula el precio de equilibrio (break-even)
+ * @param productionCost - Coste total de producción
+ * @param shippingCost - Coste de envío (opcional)
+ * @returns Precio mínimo de venta para no perder dinero
+ */
+export function calculateBreakEven(
+  productionCost: number,
+  shippingCost: number = 0
+): number {
+  return productionCost + shippingCost;
 }

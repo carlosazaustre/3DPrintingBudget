@@ -1,0 +1,375 @@
+/* Calculator Layout */
+.calculator-layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Inputs Panel */
+.calculator-inputs {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  position: sticky;
+  top: 1rem;
+}
+
+.calculator-inputs h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.125rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+.input-help {
+  display: block;
+  font-size: 0.8rem;
+  color: #718096;
+  margin-top: 0.375rem;
+  font-style: italic;
+}
+
+/* Time Inputs */
+.time-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.time-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.time-unit {
+  font-size: 0.875rem;
+  color: #718096;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Config Info */
+.config-info {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #f7fafc;
+}
+
+.config-info h4 {
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.config-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.625rem;
+  background: #f7fafc;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.config-item:last-child {
+  margin-bottom: 0;
+}
+
+.config-item span:first-child {
+  color: #718096;
+}
+
+.config-item span:last-child {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+/* Results Panel */
+.calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.calculator-results > h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+/* Result Cards */
+.result-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #cbd5e0;
+  transition: all 0.3s ease;
+}
+
+.result-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.result-card.production {
+  border-left-color: #667eea;
+}
+
+.result-card.suggested {
+  border-left-color: #48bb78;
+}
+
+.result-card.breakeven {
+  border-left-color: #ed8936;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.result-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.result-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+/* Breakdown */
+.result-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.breakdown-item span:first-child {
+  color: #718096;
+}
+
+.breakdown-value {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.breakdown-divider {
+  height: 2px;
+  background: #edf2f7;
+  margin: 0.25rem 0;
+}
+
+.breakdown-item.total {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #2d3748;
+  padding-top: 0.5rem;
+}
+
+.breakdown-item.total .breakdown-value {
+  font-size: 1.25rem;
+  color: #667eea;
+}
+
+/* Result Value Large */
+.result-value-large {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 1rem 0;
+  line-height: 1;
+}
+
+.result-info {
+  font-size: 0.875rem;
+  color: #718096;
+  margin-top: 0.5rem;
+}
+
+.result-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #f7fafc;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.detail-item span:first-child {
+  color: #718096;
+}
+
+/* Warning Notice */
+.warning-notice {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #fff5e6;
+  border-left: 4px solid #ed8936;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #744210;
+  font-weight: 600;
+}
+
+/* Empty State */
+.empty-calculator {
+  background: white;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-calculator p {
+  margin: 0;
+  color: #a0aec0;
+  font-size: 0.95rem;
+}
+
+/* Calculator Footer */
+.calculator-footer {
+  margin-top: 2rem;
+}
+
+.info-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.info-box strong {
+  font-weight: 700;
+}
+
+.info-box a {
+  color: white;
+  text-decoration: underline;
+}
+
+.info-box a:hover {
+  text-decoration: none;
+}
+
+/* Suggestion Button */
+.suggestion-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.625rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+}
+
+.suggestion-btn:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+.suggestion-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .calculator-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .calculator-inputs {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .calculator-inputs,
+  .result-card {
+    padding: 1.25rem;
+  }
+
+  .time-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .result-value-large {
+    font-size: 1.75rem;
+  }
+
+  .breakdown-item.total .breakdown-value {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .calculator-inputs,
+  .result-card {
+    padding: 1rem;
+  }
+
+  .result-value-large {
+    font-size: 1.5rem;
+  }
+
+  .info-box {
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+}
