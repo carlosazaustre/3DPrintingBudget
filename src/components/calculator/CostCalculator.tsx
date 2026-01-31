@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useFilaments } from '../../hooks/useFilaments';
 import type { Settings } from '../../types';
@@ -13,6 +13,14 @@ import {
   hasEnoughFilament
 } from '../../utils/calculations';
 import { formatCurrency, formatWeight } from '../../utils/formatters';
+import PriceSimulator from './PriceSimulator';
+import CostChart from './CostChart';
+import {
+  exportAsJSON,
+  exportAsText,
+  copyToClipboard,
+  type CalculationData
+} from '../../utils/exportCalculation';
 import './CostCalculator.css';
 
 type CalculatorMode = 'basic' | 'detailed';
@@ -90,6 +98,49 @@ export default function CostCalculator() {
     isLoss: simulatedSalePrice < (totalProductionCost + shippingCost),
     breakEvenWithShipping: totalProductionCost + shippingCost
   } : null;
+
+  // Preparar datos para exportación
+  const calculationData: CalculationData = {
+    mode,
+    costPerGram: effectiveCostPerGram,
+    weightUsed,
+    printTimeHours,
+    printTimeMinutes,
+    customMargin,
+    filamentName: selectedFilament ? `${selectedFilament.brand} - ${selectedFilament.color}` : undefined,
+    finalWeight: finalWeight > 0 ? finalWeight : undefined,
+    simulatedSalePrice: simulatedSalePrice > 0 ? simulatedSalePrice : undefined,
+    filamentCost,
+    electricityCost,
+    totalProductionCost,
+    suggestedPrice,
+    breakEvenPrice,
+    shippingMethod: suggestedShipping?.method,
+    shippingCost: suggestedShipping?.cost,
+    netProfit: saleAnalysis?.netProfit,
+    profitMargin: saleAnalysis?.profitMargin,
+    electricityRate: settings.electricityRate,
+    printerPower: settings.printerPower,
+    timestamp: new Date().toISOString()
+  };
+
+  // Export handlers
+  const handleExportJSON = () => {
+    exportAsJSON(calculationData);
+  };
+
+  const handleExportText = () => {
+    exportAsText(calculationData);
+  };
+
+  const handleCopyToClipboard = async () => {
+    const success = await copyToClipboard(calculationData);
+    if (success) {
+      alert('✅ Cálculo copiado al portapapeles');
+    } else {
+      alert('❌ Error al copiar al portapapeles');
+    }
+  };
 
   // Reset
   const handleReset = () => {
@@ -623,6 +674,21 @@ export default function CostCalculator() {
                   )}
                 </div>
               )}
+
+              {/* Simulador de Precios */}
+              <PriceSimulator
+                productionCost={totalProductionCost}
+                shippingCost={shippingCost}
+                currentPrice={simulatedSalePrice > 0 ? simulatedSalePrice : undefined}
+              />
+
+              {/* Gráfico de Distribución de Costes */}
+              <CostChart
+                filamentCost={filamentCost}
+                electricityCost={electricityCost}
+                shippingCost={shippingCost}
+                profit={saleAnalysis ? saleAnalysis.netProfit : undefined}
+              />
             </>
           ) : (
             <div className="empty-calculator">
@@ -632,6 +698,27 @@ export default function CostCalculator() {
           )}
         </div>
       </div>
+
+      {/* Export Actions */}
+      {totalProductionCost > 0 && (
+        <div className="export-actions">
+          <h3>📤 Exportar Cálculo</h3>
+          <p className="export-description">
+            Guarda o comparte este cálculo en diferentes formatos
+          </p>
+          <div className="export-buttons">
+            <button className="btn-export" onClick={handleCopyToClipboard}>
+              📋 Copiar al Portapapeles
+            </button>
+            <button className="btn-export" onClick={handleExportText}>
+              📄 Exportar como Texto
+            </button>
+            <button className="btn-export" onClick={handleExportJSON}>
+              💾 Exportar como JSON
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Info Footer */}
       <div className="calculator-footer">

@@ -1,0 +1,223 @@
+/* Price Simulator Container */
+.price-simulator {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #9f7aea;
+}
+
+.simulator-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.simulator-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.simulator-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.simulator-description {
+  margin: 0 0 1.5rem 0;
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+/* Scenarios Table */
+.scenarios-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Table Header */
+.table-header {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.header-cell {
+  text-align: left;
+}
+
+.header-cell:nth-child(2),
+.header-cell:nth-child(3),
+.header-cell:nth-child(4) {
+  text-align: right;
+}
+
+/* Table Row */
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #f7fafc;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.table-row:hover {
+  background: #edf2f7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transform: translateX(2px);
+}
+
+.table-row.current-row {
+  background: linear-gradient(to right, #e6fffa 0%, #f7fafc 100%);
+  border-color: #38b2ac;
+}
+
+.table-row.loss-row {
+  background: linear-gradient(to right, #fff5f5 0%, #f7fafc 100%);
+  border-color: #fc8181;
+  opacity: 0.8;
+}
+
+/* Table Cell */
+.table-cell {
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.table-cell:nth-child(2),
+.table-cell:nth-child(3),
+.table-cell:nth-child(4) {
+  justify-content: flex-end;
+}
+
+/* Price Cell */
+.price-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.price-value {
+  font-weight: 700;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+.current-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  background: #38b2ac;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.breakeven-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  background: #ed8936;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Values */
+.profit-value,
+.margin-value,
+.roi-value {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Footer */
+.simulator-footer {
+  padding-top: 1rem;
+  border-top: 2px solid #f7fafc;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #718096;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table-header,
+  .table-row {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .header-cell,
+  .table-cell {
+    font-size: 0.8rem;
+  }
+
+  .price-value {
+    font-size: 0.9rem;
+  }
+
+  .current-badge,
+  .breakeven-badge {
+    font-size: 0.65rem;
+    padding: 0.125rem 0.375rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .price-simulator {
+    padding: 1rem;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  .table-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .table-cell {
+    justify-content: space-between !important;
+  }
+
+  .table-cell::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #718096;
+    font-size: 0.8rem;
+  }
+
+  .price-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}

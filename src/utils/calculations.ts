@@ -226,3 +226,51 @@ export function calculateBreakEven(
 ): number {
   return productionCost + shippingCost;
 }
+
+export interface PriceScenario {
+  price: number;
+  profit: number;
+  profitMargin: number;
+  roi: number;
+  isBreakEven: boolean;
+  isLoss: boolean;
+}
+
+/**
+ * Genera diferentes escenarios de precio para análisis comparativo
+ * @param baseCost - Coste total de producción + envío
+ * @param productionCost - Coste de producción (para calcular margen correcto)
+ * @param count - Número de escenarios a generar
+ * @returns Array de escenarios con diferentes precios
+ */
+export function generatePriceScenarios(
+  baseCost: number,
+  productionCost: number,
+  count: number = 5
+): PriceScenario[] {
+  if (baseCost <= 0) return [];
+
+  const scenarios: PriceScenario[] = [];
+
+  // Generar escenarios con diferentes márgenes
+  const margins = [0, 25, 50, 100, 150, 200]; // 0%, 25%, 50%, 100%, 150%, 200%
+
+  for (let i = 0; i < Math.min(count, margins.length); i++) {
+    const margin = margins[i];
+    const price = productionCost * (1 + margin / 100);
+    const profit = price - baseCost;
+    const profitMargin = price > 0 ? (profit / price) * 100 : 0;
+    const roi = baseCost > 0 ? (profit / baseCost) * 100 : 0;
+
+    scenarios.push({
+      price,
+      profit,
+      profitMargin,
+      roi,
+      isBreakEven: Math.abs(profit) < 0.01,
+      isLoss: profit < 0
+    });
+  }
+
+  return scenarios;
+}

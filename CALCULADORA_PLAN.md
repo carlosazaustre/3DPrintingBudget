@@ -344,10 +344,10 @@ function generatePriceScenarios(
 - [x] Alert visual cuando se vende a pérdida
 - [x] Mensaje de éxito cuando es rentable
 
-### Fase 4: Herramientas Avanzadas 📊
-- [ ] Simulador de precios (tabla comparativa)
-- [ ] Gráfico de distribución de costes
-- [ ] Exportar cálculo
+### Fase 4: Herramientas Avanzadas 📊 ✅
+- [x] Simulador de precios (tabla comparativa)
+- [x] Gráfico de distribución de costes
+- [x] Exportar cálculo (JSON, TXT, Portapapeles)
 
 ### Fase 5: Integración Completa 🚀
 - [ ] Botón "Guardar como Impresión"
