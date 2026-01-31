@@ -335,10 +335,14 @@ function generatePriceScenarios(
 - [x] Mensaje de stock suficiente/insuficiente
 - [x] Panel de envío sugerido con método y coste
 
-### Fase 3: Simulación de Venta 💰
-- [ ] Sección colapsable de venta
-- [ ] Análisis de ganancia
-- [ ] Warnings de pérdidas
+### Fase 3: Simulación de Venta 💰 ✅
+- [x] Sección colapsable de venta
+- [x] Análisis de ganancia
+- [x] Warnings de pérdidas
+- [x] Input de precio de venta simulado
+- [x] Cálculo de beneficio neto y margen
+- [x] Alert visual cuando se vende a pérdida
+- [x] Mensaje de éxito cuando es rentable
 
 ### Fase 4: Herramientas Avanzadas 📊
 - [ ] Simulador de precios (tabla comparativa)

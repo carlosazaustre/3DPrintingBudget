@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useFilaments } from '../../hooks/useFilaments';
-import type { Settings, Filament } from '../../types';
+import type { Settings } from '../../types';
 import { STORAGE_KEYS, DEFAULT_SETTINGS } from '../../utils/constants';
 import {
   calculateFilamentCost,
@@ -30,7 +30,7 @@ export default function CostCalculator() {
   const [mode, setMode] = useState<CalculatorMode>('basic');
 
   // Input state - Modo Básico
-  const [costPerGram, setCostPerGram] = useState<number>(0);
+  const [costPerGram, setCostPerGram] = useState<number>(averageCostPerGram);
   const [weightUsed, setWeightUsed] = useState<number>(0);
   const [printTimeHours, setPrintTimeHours] = useState<number>(0);
   const [printTimeMinutes, setPrintTimeMinutes] = useState<number>(0);
@@ -40,12 +40,9 @@ export default function CostCalculator() {
   const [selectedFilamentId, setSelectedFilamentId] = useState<string>('');
   const [finalWeight, setFinalWeight] = useState<number>(0);
 
-  // Auto-actualizar coste por gramo cuando cambia el promedio del inventario
-  useEffect(() => {
-    if (mode === 'basic' && costPerGram === 0 && averageCostPerGram > 0) {
-      setCostPerGram(averageCostPerGram);
-    }
-  }, [averageCostPerGram, costPerGram, mode]);
+  // Input state - Simulación de Venta
+  const [showSaleSimulation, setShowSaleSimulation] = useState<boolean>(false);
+  const [simulatedSalePrice, setSimulatedSalePrice] = useState<number>(0);
 
   // Obtener filamento seleccionado
   const selectedFilament = filaments.find(f => f.id === selectedFilamentId);
@@ -81,6 +78,19 @@ export default function CostCalculator() {
   const suggestedPrice = calculateSuggestedPrice(totalProductionCost, customMargin);
   const breakEvenPrice = calculateBreakEven(totalProductionCost);
 
+  // Análisis de venta simulada
+  const shippingCost = suggestedShipping?.cost || 0;
+  const saleAnalysis = simulatedSalePrice > 0 ? {
+    salePrice: simulatedSalePrice,
+    totalCosts: totalProductionCost + shippingCost,
+    netProfit: simulatedSalePrice - totalProductionCost - shippingCost,
+    profitMargin: totalProductionCost > 0
+      ? ((simulatedSalePrice - totalProductionCost - shippingCost) / simulatedSalePrice) * 100
+      : 0,
+    isLoss: simulatedSalePrice < (totalProductionCost + shippingCost),
+    breakEvenWithShipping: totalProductionCost + shippingCost
+  } : null;
+
   // Reset
   const handleReset = () => {
     setCostPerGram(averageCostPerGram || 0);
@@ -90,6 +100,8 @@ export default function CostCalculator() {
     setCustomMargin(settings.defaultMargin);
     setSelectedFilamentId('');
     setFinalWeight(0);
+    setSimulatedSalePrice(0);
+    setShowSaleSimulation(false);
   };
 
   // Usar coste promedio
@@ -342,6 +354,69 @@ export default function CostCalculator() {
             </span>
           </div>
 
+          {/* Simulación de Venta (Colapsable) */}
+          {totalProductionCost > 0 && (
+            <div className="sale-simulation">
+              <button
+                type="button"
+                className="simulation-toggle"
+                onClick={() => setShowSaleSimulation(!showSaleSimulation)}
+              >
+                <span>{showSaleSimulation ? '▼' : '▶'}</span>
+                <span>💰 Simular Venta</span>
+              </button>
+
+              {showSaleSimulation && (
+                <div className="simulation-content">
+                  <div className="input-group" style={{ marginBottom: 0 }}>
+                    <label htmlFor="simulatedPrice" className="input-label">
+                      Precio de Venta Propuesto (€)
+                    </label>
+                    <input
+                      type="number"
+                      id="simulatedPrice"
+                      className="form-input"
+                      value={simulatedSalePrice === 0 ? '' : simulatedSalePrice}
+                      onChange={(e) => {
+                        const value = e.target.value === '' ? 0 : parseFloat(e.target.value);
+                        setSimulatedSalePrice(isNaN(value) ? 0 : value);
+                      }}
+                      step="0.01"
+                      min="0"
+                      placeholder={suggestedPrice.toFixed(2)}
+                    />
+                    <span className="input-help">
+                      Introduce un precio para analizar la ganancia
+                    </span>
+                  </div>
+
+                  {saleAnalysis && (
+                    <div className="quick-analysis">
+                      <div className="quick-analysis-item">
+                        <span>Beneficio:</span>
+                        <span style={{
+                          color: saleAnalysis.netProfit > 0 ? '#48bb78' : '#f56565',
+                          fontWeight: 600
+                        }}>
+                          {formatCurrency(saleAnalysis.netProfit)}
+                        </span>
+                      </div>
+                      <div className="quick-analysis-item">
+                        <span>Margen:</span>
+                        <span style={{
+                          color: saleAnalysis.profitMargin > 0 ? '#48bb78' : '#f56565',
+                          fontWeight: 600
+                        }}>
+                          {saleAnalysis.profitMargin.toFixed(1)}%
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="config-info">
             <h4>⚙️ Configuración Actual</h4>
             <div className="config-item">
@@ -477,6 +552,75 @@ export default function CostCalculator() {
                     ⚠️ No hay tarifas de envío configuradas para {formatWeight(finalWeight)}.
                     Ve a <a href="/settings">Configuración</a> para añadir tarifas.
                   </div>
+                </div>
+              )}
+
+              {/* Análisis de Venta Simulada */}
+              {saleAnalysis && (
+                <div className={`result-card sale-analysis ${saleAnalysis.isLoss ? 'loss' : 'profit'}`}>
+                  <div className="result-header">
+                    <span className="result-icon">💰</span>
+                    <h4>Análisis de Venta</h4>
+                  </div>
+
+                  {/* Warning si es pérdida */}
+                  {saleAnalysis.isLoss && (
+                    <div className="loss-warning">
+                      <strong>🚨 ¡ALERTA DE PÉRDIDA!</strong>
+                      <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.875rem' }}>
+                        Vendiendo a {formatCurrency(saleAnalysis.salePrice)} perderás dinero.
+                        Precio mínimo recomendado: {formatCurrency(saleAnalysis.breakEvenWithShipping)}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="result-breakdown">
+                    <div className="breakdown-item">
+                      <span>Precio de venta:</span>
+                      <span className="breakdown-value">{formatCurrency(saleAnalysis.salePrice)}</span>
+                    </div>
+                    <div className="breakdown-item">
+                      <span>Coste producción:</span>
+                      <span className="breakdown-value">-{formatCurrency(totalProductionCost)}</span>
+                    </div>
+                    {shippingCost > 0 && (
+                      <div className="breakdown-item">
+                        <span>Coste envío:</span>
+                        <span className="breakdown-value">-{formatCurrency(shippingCost)}</span>
+                      </div>
+                    )}
+                    <div className="breakdown-divider" />
+                    <div className="breakdown-item total">
+                      <span>BENEFICIO NETO:</span>
+                      <span
+                        className="breakdown-value"
+                        style={{
+                          color: saleAnalysis.netProfit > 0 ? '#48bb78' : '#f56565'
+                        }}
+                      >
+                        {formatCurrency(saleAnalysis.netProfit)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="result-details" style={{ marginTop: '1rem' }}>
+                    <div className="detail-item">
+                      <span>Margen de beneficio:</span>
+                      <span style={{
+                        color: saleAnalysis.profitMargin > 0 ? '#48bb78' : '#f56565',
+                        fontWeight: 600,
+                        fontSize: '1.1rem'
+                      }}>
+                        {saleAnalysis.profitMargin.toFixed(1)}%
+                      </span>
+                    </div>
+                  </div>
+
+                  {!saleAnalysis.isLoss && saleAnalysis.netProfit > 0 && (
+                    <div className="success-box" style={{ marginTop: '1rem' }}>
+                      <strong>✅ Venta Rentable:</strong> Ganarás {formatCurrency(saleAnalysis.netProfit)} con esta venta.
+                    </div>
+                  )}
                 </div>
               )}
             </>

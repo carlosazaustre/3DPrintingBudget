@@ -187,6 +187,16 @@
   border-left-color: #4299e1;
 }
 
+.result-card.sale-analysis.profit {
+  border-left-color: #48bb78;
+  background: linear-gradient(to right, #f0fff4 0%, white 100%);
+}
+
+.result-card.sale-analysis.loss {
+  border-left-color: #f56565;
+  background: linear-gradient(to right, #fff5f5 0%, white 100%);
+}
+
 .result-header {
   display: flex;
   align-items: center;
@@ -323,6 +333,93 @@
 
 .warning-box a:hover {
   text-decoration: none;
+}
+
+/* Sale Simulation */
+.sale-simulation {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #f7fafc;
+}
+
+.simulation-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.simulation-toggle:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+.simulation-toggle:active {
+  transform: translateY(0);
+}
+
+.simulation-toggle span:first-child {
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.simulation-content {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f7fafc;
+  border-radius: 8px;
+  border: 2px solid #e2e8f0;
+}
+
+.quick-analysis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.quick-analysis-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.quick-analysis-item span:first-child {
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+.quick-analysis-item span:last-child {
+  font-size: 1.1rem;
+}
+
+/* Loss Warning */
+.loss-warning {
+  padding: 1rem;
+  background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
+  border: 2px solid #fc8181;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  color: #742a2a;
+}
+
+.loss-warning strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 /* Empty State */
