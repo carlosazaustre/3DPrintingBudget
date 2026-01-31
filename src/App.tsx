@@ -23,7 +23,7 @@ function App() {
       case 'sales':
         return <SalesList />;
       case 'calculator':
-        return <CostCalculator />;
+        return <CostCalculator onNavigateToPrints={() => setCurrentSection('prints')} />;
       case 'settings':
         return <Settings />;
       default:

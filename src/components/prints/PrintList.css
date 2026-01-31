@@ -1,5 +1,43 @@
 /* Reutilizamos estilos del FilamentList para mantener consistencia */
 
+/* Calculator Notice */
+.calculator-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #e6fffa 0%, #f0fff4 100%);
+  border-left: 4px solid #38b2ac;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(56, 178, 172, 0.1);
+}
+
+.notice-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.notice-content {
+  flex: 1;
+}
+
+.notice-content strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #234e52;
+  margin-bottom: 0.375rem;
+}
+
+.notice-content p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #2c7a7b;
+  line-height: 1.5;
+}
+
 /* Stats */
 .print-stats {
   display: grid;

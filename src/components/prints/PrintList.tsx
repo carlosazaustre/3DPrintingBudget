@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { usePrints } from '../../hooks/usePrints';
 import { useFilaments } from '../../hooks/useFilaments';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
@@ -17,9 +17,27 @@ export default function PrintList() {
   const [showForm, setShowForm] = useState(false);
   const [editingPrint, setEditingPrint] = useState<Print | undefined>();
   const [searchQuery, setSearchQuery] = useState('');
+  const [prefilledData, setPrefilledData] = useState<Partial<PrintFormData> | null>(null);
 
   const stats = getPrintStats();
   const availableFilaments = getAvailableFilaments();
+
+  // Detectar datos pre-llenados desde la calculadora
+  useEffect(() => {
+    const savedData = localStorage.getItem('CALCULATOR_TO_PRINT_DATA');
+    if (savedData) {
+      try {
+        const data = JSON.parse(savedData);
+        setPrefilledData(data);
+        setShowForm(true);
+        // Limpiar los datos de localStorage
+        localStorage.removeItem('CALCULATOR_TO_PRINT_DATA');
+      } catch (error) {
+        console.error('Error loading calculator data:', error);
+        localStorage.removeItem('CALCULATOR_TO_PRINT_DATA');
+      }
+    }
+  }, []);
 
   const handleAddClick = () => {
     if (availableFilaments.length === 0) {
@@ -45,11 +63,13 @@ export default function PrintList() {
 
     setShowForm(false);
     setEditingPrint(undefined);
+    setPrefilledData(null);
   };
 
   const handleFormCancel = () => {
     setShowForm(false);
     setEditingPrint(undefined);
+    setPrefilledData(null);
   };
 
   const handleDelete = (id: string) => {
@@ -123,12 +143,22 @@ export default function PrintList() {
       {/* Formulario */}
       {showForm && (
         <div className="form-container">
+          {prefilledData && (
+            <div className="calculator-notice">
+              <span className="notice-icon">🧮</span>
+              <div className="notice-content">
+                <strong>Datos importados desde la Calculadora</strong>
+                <p>Los campos se han pre-llenado con los datos de tu cálculo. Solo necesitas añadir el nombre del objeto.</p>
+              </div>
+            </div>
+          )}
           <PrintForm
             print={editingPrint}
             availableFilaments={availableFilaments}
             settings={settings}
             onSubmit={handleFormSubmit}
             onCancel={handleFormCancel}
+            initialData={prefilledData || undefined}
           />
         </div>
       )}

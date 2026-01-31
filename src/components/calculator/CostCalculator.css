@@ -444,6 +444,83 @@
   font-size: 0.95rem;
 }
 
+/* Save Print Action */
+.save-print-action {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, #f0fff4 0%, white 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #48bb78;
+}
+
+.save-print-action h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.125rem;
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.save-description {
+  margin: 0 0 1.25rem 0;
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.btn-save-print {
+  width: 100%;
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  border: none;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+}
+
+.btn-save-print:hover {
+  background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+  box-shadow: 0 6px 16px rgba(72, 187, 120, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-save-print:active {
+  transform: translateY(0);
+}
+
+.save-help {
+  margin: 1rem 0 0 0;
+  padding: 0.75rem;
+  background: #e6fffa;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #234e52;
+  border-left: 3px solid #38b2ac;
+}
+
+.save-help strong {
+  font-weight: 700;
+}
+
+.save-warning {
+  margin: 1rem 0 0 0;
+  padding: 0.75rem;
+  background: #fff5e6;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #744210;
+  border-left: 3px solid #ed8936;
+  font-weight: 600;
+}
+
 /* Export Actions */
 .export-actions {
   margin-top: 2rem;
@@ -590,6 +667,10 @@
   }
 
   .export-actions {
+    padding: 1.25rem;
+  }
+
+  .save-print-action {
     padding: 1.25rem;
   }
 }

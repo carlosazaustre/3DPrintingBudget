@@ -25,7 +25,11 @@ import './CostCalculator.css';
 
 type CalculatorMode = 'basic' | 'detailed';
 
-export default function CostCalculator() {
+interface CostCalculatorProps {
+  onNavigateToPrints?: () => void;
+}
+
+export default function CostCalculator({ onNavigateToPrints }: CostCalculatorProps) {
   const [settings] = useLocalStorage<Settings>(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
   const { filaments } = useFilaments();
 
@@ -139,6 +143,33 @@ export default function CostCalculator() {
       alert('✅ Cálculo copiado al portapapeles');
     } else {
       alert('❌ Error al copiar al portapapeles');
+    }
+  };
+
+  // Save as Print
+  const handleSaveAsPrint = () => {
+    // Validar que hay datos suficientes
+    if (!weightUsed || !totalPrintMinutes) {
+      alert('⚠️ Debes introducir al menos el peso usado y el tiempo de impresión');
+      return;
+    }
+
+    // Preparar datos para pre-llenar el formulario de impresión
+    const printData = {
+      name: '', // El usuario lo completará
+      filamentId: selectedFilamentId || '',
+      weightUsed,
+      finalWeight: finalWeight || weightUsed, // Si no hay peso final, usar el peso usado
+      printTime: totalPrintMinutes,
+      notes: `Calculado el ${new Date().toLocaleDateString('es-ES')} - Margen aplicado: ${customMargin}%`
+    };
+
+    // Guardar en localStorage temporalmente
+    localStorage.setItem('CALCULATOR_TO_PRINT_DATA', JSON.stringify(printData));
+
+    // Navegar a prints
+    if (onNavigateToPrints) {
+      onNavigateToPrints();
     }
   };
 
@@ -698,6 +729,29 @@ export default function CostCalculator() {
           )}
         </div>
       </div>
+
+      {/* Save as Print Action */}
+      {totalProductionCost > 0 && onNavigateToPrints && (
+        <div className="save-print-action">
+          <h3>💾 Guardar Impresión</h3>
+          <p className="save-description">
+            Registra esta impresión en tu historial y actualiza el inventario de filamentos
+          </p>
+          <button className="btn-save-print" onClick={handleSaveAsPrint}>
+            🖨️ Guardar como Impresión
+          </button>
+          {mode === 'basic' && (
+            <p className="save-help">
+              💡 Tip: Cambia a <strong>Modo Detallado</strong> para seleccionar el filamento y validar el stock antes de guardar
+            </p>
+          )}
+          {mode === 'detailed' && !selectedFilamentId && (
+            <p className="save-warning">
+              ⚠️ Selecciona un filamento para poder guardar la impresión
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Export Actions */}
       {totalProductionCost > 0 && (

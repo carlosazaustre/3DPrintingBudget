@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import type { Print, PrintFormData, Filament, Settings } from '../../types';
 import { VALIDATION_LIMITS } from '../../utils/constants';
 import {
@@ -16,6 +16,7 @@ interface PrintFormProps {
   settings: Settings;
   onSubmit: (data: PrintFormData) => void;
   onCancel: () => void;
+  initialData?: Partial<PrintFormData>;
 }
 
 export default function PrintForm({
@@ -23,27 +24,25 @@ export default function PrintForm({
   availableFilaments,
   settings,
   onSubmit,
-  onCancel
+  onCancel,
+  initialData
 }: PrintFormProps) {
   const [formData, setFormData] = useState<PrintFormData>({
-    name: print?.name || '',
-    filamentId: print?.filamentId || '',
-    weightUsed: print?.weightUsed || 0,
-    finalWeight: print?.finalWeight || 0,
-    printTime: print?.printTime || 0,
-    notes: print?.notes || ''
+    name: print?.name || initialData?.name || '',
+    filamentId: print?.filamentId || initialData?.filamentId || '',
+    weightUsed: print?.weightUsed || initialData?.weightUsed || 0,
+    finalWeight: print?.finalWeight || initialData?.finalWeight || 0,
+    printTime: print?.printTime || initialData?.printTime || 0,
+    notes: print?.notes || initialData?.notes || '',
+    date: print?.date || initialData?.date || new Date().toISOString()
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [selectedFilament, setSelectedFilament] = useState<Filament | undefined>();
 
-  // Actualizar filamento seleccionado cuando cambia el filamentId
-  useEffect(() => {
+  // Calcular filamento seleccionado
+  const selectedFilament = useMemo(() => {
     if (formData.filamentId) {
-      const filament = availableFilaments.find(f => f.id === formData.filamentId);
-      setSelectedFilament(filament);
-    } else {
-      setSelectedFilament(undefined);
+      return availableFilaments.find(f => f.id === formData.filamentId);
     }
   }, [formData.filamentId, availableFilaments]);
 

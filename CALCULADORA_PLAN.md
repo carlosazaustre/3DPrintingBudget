@@ -349,10 +349,12 @@ function generatePriceScenarios(
 - [x] Gráfico de distribución de costes
 - [x] Exportar cálculo (JSON, TXT, Portapapeles)
 
-### Fase 5: Integración Completa 🚀
-- [ ] Botón "Guardar como Impresión"
-- [ ] Pre-rellenar formulario de impresión con datos
-- [ ] Navegación fluida entre calculadora y registro
+### Fase 5: Integración Completa 🚀 ✅
+- [x] Botón "Guardar como Impresión"
+- [x] Pre-rellenar formulario de impresión con datos
+- [x] Navegación fluida entre calculadora y registro
+- [x] Aviso visual cuando se importan datos desde calculadora
+- [x] Validación de modo y filamento seleccionado
 
 ---
 
